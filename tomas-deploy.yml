@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tomas
+  labels:
+    app: tomas
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tomas
+  template:
+    metadata:
+      labels:
+        app: tomas 
+    spec:
+      containers:
+      - name: nodeserver
+        image: thetips4you/tomas:latest
+        ports:
+        - containerPort: 4000
